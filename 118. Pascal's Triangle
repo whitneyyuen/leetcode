@@ -1,0 +1,19 @@
+class Solution {
+    public List<List<Integer>> generate(int numRows) {
+        List<List<Integer>> resultList = new ArrayList<>();
+        List<Integer> tempList = new ArrayList<>();
+        tempList.add(1);
+        resultList.add(tempList);
+        for (int i=2;i<=numRows;i++) {
+            tempList=resultList.get(i-2);
+            List<Integer> temp2List = new ArrayList<>();
+            temp2List.add(1);
+            for (int j=0;j<tempList.size()-1;j++) {
+                temp2List.add(tempList.get(j)+tempList.get(j+1));
+            }
+            temp2List.add(1);
+            resultList.add(temp2List);
+        }
+        return resultList;
+    }
+}
